@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catechism Early Arrival Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glow {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-700 min-h-screen flex flex-col justify-between p-4">
+
+    <div class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center">
+        <!-- Main Card -->
+        <div
+            class="bg-white/90 backdrop-blur-lg rounded-3xl overflow-hidden shadow-2xl border border-white/20 transform transition-all hover:scale-[1.01]">
+            <!-- Header with decorative elements -->
+            <div class="relative bg-gradient-to-r from-blue-400 to-cyan-400 p-8 text-center">
+                <div
+                    class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiPjxwYXRoIGQ9Ik0xMCwyIEwxMCwxOCBNMiwxMCBMMTgsMTAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjIpIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=')]">
+                </div>
+                <div class="relative z-10">
+                    <div class="inline-block bg-white/20 p-3 rounded-full mb-4 glow">
+                        <i class="fas fa-church text-white text-3xl floating"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white mb-1">St. Jude's Shrine <br>Early Bird Tracker</h1>
+                    <p class="text-white/90 text-sm">Catechism Class Mass</p>
+                </div>
+            </div>
+
+            <!-- Form Body -->
+            <div class="p-8">
+                <!-- Current Time Display -->
+                <div class="bg-gray-100 rounded-lg p-3 text-center mb-6 text-gray-600 text-sm">
+                    <i class="fas fa-clock mr-2 text-blue-500"></i>
+                    <span id="timeDisplay" class="font-medium"></span>
+                </div>
+
+                <!-- Attendance Form -->
+                <form id="attendanceForm" class="space-y-5">
+                    <!-- Student Name Input -->
+                    <div>
+                        <label for="studentName" class="block text-gray-700 font-medium mb-2 flex items-center">
+                            <i class="fas fa-user text-blue-500 mr-2"></i> Student Name
+                        </label>
+                        <input type="text" id="studentName" name="studentName" required
+                            placeholder="Enter student's full name"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50 focus:border-blue-400 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all outline-none"
+                            autofocus>
+                    </div>
+
+                    <!-- Class Selection -->
+                    <div>
+                        <label for="studentClass" class="block text-gray-700 font-medium mb-2 flex items-center">
+                            <i class="fas fa-graduation-cap text-blue-500 mr-2"></i> Class/Grade
+                        </label>
+                        <select id="studentClass" name="studentClass" required
+                            class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50 focus:border-blue-400 focus:ring-2 focus:ring-blue-200 focus:bg-white transition-all outline-none appearance-none bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTIgNWw2IDYgNi02Ii8+PC9zdmc+')] bg-no-repeat bg-[center_right_1rem]">
+                            <option value="">Select Class</option>
+                            <option value="Kindergarten">Kindergarden</option>
+                            <option value="1st Grade">1st Grade</option>
+                            <option value="2nd Grade">2nd Grade</option>
+                            <option value="3rd Grade">3rd Grade</option>
+                            <option value="4th Grade">4th Grade</option>
+                            <option value="5th Grade">5th Grade</option>
+                            <option value="6th Grade">6th Grade</option>
+                            <option value="7th Grade">7th Grade</option>
+                            <option value="8th Grade">8th Grade</option>
+                            <option value="9th Grade">9th Grade</option>
+                            <option value="10th Grade">10th Grade</option>
+                            <option value="11th Grade">11th Grade</option>
+                            <option value="12th Grade">12th Grade</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-opacity-50">
+                        <i class="fas fa-paper-plane mr-2"></i> Submit Entry
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Instructions -->
+        <div class="mt-4 text-white/80 text-center text-sm">
+            <p>Press <kbd class="bg-white/20 px-2 py-1 rounded">Ctrl</kbd> + <kbd
+                    class="bg-white/20 px-2 py-1 rounded">Enter</kbd> to quickly submit</p>
+        </div>
+    </div>
+
+    <script>
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            };
+            document.getElementById('timeDisplay').textContent = now.toLocaleDateString('en-US', options);
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Replace with your Web App URL
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw7SNXQjtKTooQDZSFO-bAczYM-Qcjh5kdkkLQrs75BLzcRQOXcu9OjBPq5g7cZN1U/exec";
+
+        // Handle form submission
+        document.getElementById('attendanceForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const studentName = document.getElementById('studentName').value;
+            const studentClass = document.getElementById('studentClass').value;
+
+            const payload = new URLSearchParams();
+            payload.append("name", studentName);
+            payload.append("className", studentClass);
+
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                body: payload
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.result === "success") {
+                        alert(`✅ Entry saved! Row: ${data.row}`);
+                        document.getElementById('attendanceForm').reset();
+                        document.getElementById('studentName').focus();
+                    } else {
+                        alert("❌ Error: " + data.error);
+                    }
+                })
+                .catch(err => {
+                    alert("❌ Failed to submit entry.");
+                    console.error(err);
+                });
+        });
+
+        // Keyboard shortcut: Ctrl + Enter
+        document.addEventListener('keydown', function (e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                document.getElementById('attendanceForm').requestSubmit();
+            }
+        });
+    </script>
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-white/80 text-sm">
+        <p>
+            Developed with <span class="text-red-500">❤️</span> by
+            <span class="font-semibold">Alan S</span>
+        </p>
+    </footer>
+
+</body>
+
+</html>
